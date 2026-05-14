@@ -1,0 +1,267 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Product Detail - TeeCraft Collective LLC</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+    <!-- Navigation -->
+    <nav class="navbar navbar-expand-lg navbar-light bg-white sticky-top">
+        <div class="container">
+            <a class="navbar-brand" href="index.html">TeeCraft Collective</a>
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+            <div class="collapse navbar-collapse" id="navbarNav">
+                <ul class="navbar-nav ms-auto">
+                    <li class="nav-item">
+                        <a class="nav-link" href="index.html">Home</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="products.html">Products</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="about.html">About Us</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="contact.html">Contact Us</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="cart.html">
+                            <i class="fas fa-shopping-cart"></i>
+                            Cart <span id="cart-badge" class="cart-badge" style="display: none;">0</span>
+                        </a>
+                    </li>
+                </ul>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Product Detail Section -->
+    <section class="product-detail-section">
+        <div class="container">
+            <div class="row">
+                <div class="col-lg-6 mb-4">
+                    <div class="main-image-container mb-3">
+                        <img id="main-image" src="Products/1/main-image-1.jpeg" class="main-image" alt="Product Main Image">
+                    </div>
+                    <div class="thumbnails-container d-flex flex-wrap gap-2">
+                        <img src="Products/1/main-image-1.jpeg" class="thumbnail-img active" onclick="changeMainImage(this)" alt="Thumbnail 1">
+                        <img src="Products/1/main-image-2.jpeg" class="thumbnail-img" onclick="changeMainImage(this)" alt="Thumbnail 2">
+                        <img src="Products/1/main-image-3.jpeg" class="thumbnail-img" onclick="changeMainImage(this)" alt="Thumbnail 3">
+                        <img src="Products/1/main-image-4.jpeg" class="thumbnail-img" onclick="changeMainImage(this)" alt="Thumbnail 4">
+                        <img src="Products/1/main-image-5.jpeg" class="thumbnail-img" onclick="changeMainImage(this)" alt="Thumbnail 5">
+                    </div>
+                </div>
+                <div class="col-lg-6">
+                    <nav aria-label="breadcrumb">
+                        <ol class="breadcrumb">
+                            <li class="breadcrumb-item"><a href="index.html">Home</a></li>
+                            <li class="breadcrumb-item"><a href="products.html">Products</a></li>
+                            <li class="breadcrumb-item active" aria-current="page">Product Detail</li>
+                        </ol>
+                    </nav>
+                    <h1 id="product-name" class="mb-3">Capypara Classic Tee</h1>
+                    <div class="price-section mb-3">
+                        <span id="sale-price" class="product-sale-price">$24.99</span>
+                        <span id="original-price" class="original-price">$34.99</span>
+                    </div>
+                    <p class="text-muted mb-4">Premium quality Capypara t-shirt made from 100% cotton. Comfortable, durable, and stylish - perfect for everyday wear.</p>
+                    
+                    <div class="variant-section mb-4">
+                        <h5 class="mb-3">Select Size:</h5>
+                        <div class="variant-buttons">
+                            <button class="variant-btn" onclick="selectVariant(this, 'S')">S</button>
+                            <button class="variant-btn active" onclick="selectVariant(this, 'M')">M</button>
+                            <button class="variant-btn" onclick="selectVariant(this, 'L')">L</button>
+                            <button class="variant-btn" onclick="selectVariant(this, 'XL')">XL</button>
+                            <button class="variant-btn" onclick="selectVariant(this, 'XXL')">XXL</button>
+                        </div>
+                    </div>
+
+                    <div class="variant-section mb-4">
+                        <h5 class="mb-3">Select Color:</h5>
+                        <div class="variant-buttons">
+                            <button class="variant-btn active" onclick="selectColor(this, 'White')">White</button>
+                            <button class="variant-btn" onclick="selectColor(this, 'Black')">Black</button>
+                            <button class="variant-btn" onclick="selectColor(this, 'Gray')">Gray</button>
+                            <button class="variant-btn" onclick="selectColor(this, 'Navy')">Navy</button>
+                        </div>
+                    </div>
+
+                    <div class="quantity-section mb-4">
+                        <h5 class="mb-3">Quantity:</h5>
+                        <div class="quantity-control d-flex align-items-center">
+                            <button class="btn btn-outline-secondary" onclick="decreaseQuantity()">-</button>
+                            <input type="number" id="quantity" class="form-control mx-2" value="1" min="1" style="width: 70px;">
+                            <button class="btn btn-outline-secondary" onclick="increaseQuantity()">+</button>
+                        </div>
+                    </div>
+
+                    <div class="action-buttons mb-4">
+                        <button class="btn btn-primary btn-lg me-2" onclick="addToCartFromDetail()">
+                            <i class="fas fa-shopping-cart"></i> Add to Cart
+                        </button>
+                        <button class="btn btn-outline-secondary btn-lg">
+                            <i class="fas fa-heart"></i> Wishlist
+                        </button>
+                    </div>
+
+                    <div class="product-features">
+                        <h5>Features:</h5>
+                        <ul class="list-unstyled">
+                            <li><i class="fas fa-check text-success me-2"></i>100% Premium Cotton</li>
+                            <li><i class="fas fa-check text-success me-2"></i>Comfortable Fit</li>
+                            <li><i class="fas fa-check text-success me-2"></i>Durable Print</li>
+                            <li><i class="fas fa-check text-success me-2"></i>Machine Washable</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer>
+        <div class="container">
+            <div class="row">
+                <div class="col-lg-4 mb-4">
+                    <h5>TeeCraft Collective LLC</h5>
+                    <p>Your destination for premium Capypara t-shirts. Quality, comfort, and style in every stitch.</p>
+                    <p><i class="fas fa-envelope"></i> contact@teecraftcollective.com</p>
+                    <p><i class="fas fa-phone"></i> +1 307 855 1954</p>
+                    <p><i class="fas fa-map-marker-alt"></i> 30 N Gould St Ste N, Sheridan, WY 82801</p>
+                </div>
+                <div class="col-lg-4 mb-4">
+                    <h5>Quick Links</h5>
+                    <ul class="list-unstyled">
+                        <li><a href="about.html">About Us</a></li>
+                        <li><a href="contact.html">Contact Us</a></li>
+                        <li><a href="privacy-policy.html">Privacy Policy</a></li>
+                        <li><a href="shipping-policy.html">Shipping Policy</a></li>
+                        <li><a href="terms-conditions.html">Terms and Conditions</a></li>
+                        <li><a href="returns-refunds.html">Returns and Refunds Policy</a></li>
+                    </ul>
+                </div>
+                <div class="col-lg-4 mb-4">
+                    <h5>Subscribe to Our Newsletter</h5>
+                    <p>Get updates on new products and promotions.</p>
+                    <form class="subscriber-form">
+                        <div class="input-group">
+                            <input type="email" class="form-control" placeholder="Enter your email">
+                            <button class="btn btn-primary" type="submit">Subscribe</button>
+                        </div>
+                    </form>
+                </div>
+            </div>
+            <hr class="bg-light">
+            <div class="row">
+                <div class="col-md-12 text-center">
+                    <p>&copy; 2024 TeeCraft Collective LLC. All rights reserved.</p>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="js/cart.js"></script>
+    <script>
+        let selectedVariant = 'M';
+        let selectedColor = 'White';
+        let productId = '1';
+        let productName = 'Capypara Classic Tee';
+        let salePrice = 24.99;
+        let originalPrice = 34.99;
+
+        // Get product ID from URL
+        const urlParams = new URLSearchParams(window.location.search);
+        const id = urlParams.get('id');
+        if (id) {
+            productId = id;
+            loadProductData(id);
+        }
+
+        function loadProductData(id) {
+            const products = {
+                '1': { name: 'Capypara Classic Tee', salePrice: 24.99, originalPrice: 34.99, folder: '1' },
+                '2': { name: 'Capypara Premium Tee', salePrice: null, originalPrice: 29.99, folder: '2' },
+                '3': { name: 'Capypara Graphic Tee', salePrice: 22.99, originalPrice: 32.99, folder: '3' },
+                '4': { name: 'Capypara Vintage Tee', salePrice: null, originalPrice: 27.99, folder: '4' },
+                '5': { name: 'Capypara Limited Edition', salePrice: 34.99, originalPrice: 44.99, folder: '5' },
+                '6': { name: 'Capypara Essential Tee', salePrice: null, originalPrice: 19.99, folder: '6' }
+            };
+
+            const product = products[id];
+            if (product) {
+                productName = product.name;
+                salePrice = product.salePrice;
+                originalPrice = product.originalPrice;
+                
+                document.getElementById('product-name').textContent = product.name;
+                
+                if (product.salePrice) {
+                    document.getElementById('sale-price').textContent = '$' + product.salePrice.toFixed(2);
+                    document.getElementById('original-price').textContent = '$' + product.originalPrice.toFixed(2);
+                    document.getElementById('original-price').style.display = 'inline';
+                } else {
+                    document.getElementById('sale-price').textContent = '$' + product.originalPrice.toFixed(2);
+                    document.getElementById('sale-price').className = 'product-price';
+                    document.getElementById('original-price').style.display = 'none';
+                }
+
+                // Update images
+                const mainImage = document.getElementById('main-image');
+                const thumbnails = document.querySelectorAll('.thumbnail-img');
+                mainImage.src = `Products/${product.folder}/main-image-1.jpeg`;
+                
+                thumbnails.forEach((thumb, index) => {
+                    thumb.src = `Products/${product.folder}/main-image-${index + 1}.jpeg`;
+                });
+            }
+        }
+
+        function changeMainImage(thumbnail) {
+            document.getElementById('main-image').src = thumbnail.src;
+            document.querySelectorAll('.thumbnail-img').forEach(img => img.classList.remove('active'));
+            thumbnail.classList.add('active');
+        }
+
+        function selectVariant(button, variant) {
+            selectedVariant = variant;
+            document.querySelectorAll('.variant-buttons:first-of-type .variant-btn').forEach(btn => btn.classList.remove('active'));
+            button.classList.add('active');
+        }
+
+        function selectColor(button, color) {
+            selectedColor = color;
+            document.querySelectorAll('.variant-buttons:last-of-type .variant-btn').forEach(btn => btn.classList.remove('active'));
+            button.classList.add('active');
+        }
+
+        function increaseQuantity() {
+            const input = document.getElementById('quantity');
+            input.value = parseInt(input.value) + 1;
+        }
+
+        function decreaseQuantity() {
+            const input = document.getElementById('quantity');
+            if (parseInt(input.value) > 1) {
+                input.value = parseInt(input.value) - 1;
+            }
+        }
+
+        function addToCartFromDetail() {
+            const quantity = parseInt(document.getElementById('quantity').value);
+            const variant = `${selectedVariant} - ${selectedColor}`;
+            const image = document.getElementById('main-image').src;
+            const price = salePrice || originalPrice;
+            
+            addToCart(productId, productName, originalPrice, salePrice, image, variant, quantity);
+        }
+    </script>
+</body>
+</html>
